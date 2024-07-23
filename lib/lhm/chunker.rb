@@ -23,7 +23,6 @@ module Lhm
       @chunk_finder = options.fetch(:chunk_finder, ChunkFinder).new(migration, connection, options)
       @options = options
       @raise_on_warnings = options.fetch(:raise_on_warnings, false)
-      @pk_duplicate_warning_regexp ||= /Duplicate entry .+ for key '(#{@migration.destination_name}\.)?PRIMARY'/
       @verifier = options[:verifier]
       if @throttler = options[:throttler]
         @throttler.connection = @connection if @throttler.respond_to?(:connection=)
@@ -74,7 +73,7 @@ module Lhm
 
     def raise_on_non_pk_duplicate_warning
       @connection.execute("show warnings", should_retry: true, log_prefix: LOG_PREFIX).each do |level, code, message|
-        unless message.match?(@pk_duplicate_warning_regexp)
+        unless message.start_with?("Duplicate entry") && message.match?(/for key '(#{@migration.destination_name}\.)?PRIMARY'\z/)
           m = "Unexpected warning found for inserted row: #{message}"
           Lhm.logger.warn(m)
           raise Error.new(m) if @raise_on_warnings
