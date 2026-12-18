@@ -1,3 +1,6 @@
+# 3.6.7 (Dec, 2026)
+* `raise_on_warnings` no longer raises on the chunker's own primary-key duplicate on MySQL 8.4 and 9.7 (the versions run), which name the key `'<table>.PRIMARY'`. A row updated ahead of the chunker reaches the new table through the trigger first, so every busy-table run with `raise_on_warnings` failed. Cherry-picked from Shopify/lhm 648a764 and d7d9dfd.
+
 # 3.6.6 (Dec, 2026)
 * The gem no longer ships `.claude/` or `script/`. The teak-hq symlinks in them point outside the gem, and `gem install` rejected 3.6.5 with `Gem::Package::SymlinkError`.
 
