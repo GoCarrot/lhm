@@ -1,3 +1,6 @@
+# 3.6.5 (Dec, 2026)
+* Default `max_elapsed_time` is now `nil` (no limit) instead of `Float::INFINITY`, which retriable 3.5.1+ rejects (`ArgumentError: max_elapsed_time must be a non-negative number`). Requires retriable >= 3.4.1.
+
 # 3.5.5 (Jan, 2022)
 * Fix error where from Config shadowing which would cause LHM to abort on reconnect (https://github.com/Shopify/lhm/pull/128)
 
