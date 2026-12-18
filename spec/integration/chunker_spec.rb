@@ -95,7 +95,7 @@ describe Lhm::Chunker do
   1
 '")
 
-      Lhm::Chunker.new(migration, connection, {raise_on_warning: true, throttler: throttler, printer: printer} ).run
+      Lhm::Chunker.new(migration, connection, {raise_on_warnings: true, throttler: throttler, printer: printer} ).run
 
       replica do
         value(count_all(destination.name)).must_equal(2)
