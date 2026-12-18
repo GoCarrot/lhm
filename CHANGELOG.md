@@ -1,3 +1,6 @@
+# 3.6.6 (Dec, 2026)
+* The gem no longer ships `.claude/` or `script/`. The teak-hq symlinks in them point outside the gem, and `gem install` rejected 3.6.5 with `Gem::Package::SymlinkError`.
+
 # 3.6.5 (Dec, 2026)
 * Default `max_elapsed_time` is now `nil` (no limit) instead of `Float::INFINITY`, which retriable 3.5.1+ rejects (`ArgumentError: max_elapsed_time must be a non-negative number`). Requires retriable >= 3.4.1.
 

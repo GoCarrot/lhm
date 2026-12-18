@@ -15,7 +15,7 @@ Gem::Specification.new do |s|
   s.summary       = %q{online schema changer for mysql}
   s.description   = %q{Migrate large tables without downtime by copying to a temporary table in chunks. The old table is not dropped. Instead, it is moved to timestamp_table_name for verification.}
   s.homepage      = %q{http://github.com/GoCarrot/lhm}
-  s.files         = `git ls-files`.split("\n")
+  s.files         = `git ls-files -z`.split("\x0").reject { |f| f.match(%r{^(\.claude|script)/}) }
   s.test_files    = `git ls-files -- {test,spec,features}/*`.split("\n")
   s.require_paths = ['lib']
   s.executables   = []
